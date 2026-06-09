@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Adopted Art Market</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+}
+
+header{
+  background:#111827;
+  padding:25px;
+  text-align:center;
+  border-bottom:1px solid #334155;
+}
+
+header h1{
+  color:#facc15;
+  font-size:2.2rem;
+}
+
+header p{
+  color:#94a3b8;
+  margin-top:10px;
+}
+
+/* HAMBURGER MENU */
+
+.hamburger-menu{
+  position:fixed;
+  top:20px;
+  left:20px;
+  z-index:2000;
+  background:none;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:0;
+}
+
+.hamburger-menu span{
+  width:28px;
+  height:3px;
+  background:#facc15;
+  border-radius:2px;
+  transition:0.3s;
+  display:block;
+}
+
+.hamburger-menu.active span:nth-child(1){
+  transform:rotate(45deg) translateY(14px);
+}
+
+.hamburger-menu.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger-menu.active span:nth-child(3){
+  transform:rotate(-45deg) translateY(-14px);
+}
+
+.side-menu{
+  position:fixed;
+  top:0;
+  left:0;
+  width:280px;
+  height:100vh;
+  background:#111827;
+  border-right:1px solid #334155;
+  padding-top:80px;
+  padding-left:20px;
+  padding-right:20px;
+  z-index:1999;
+  transform:translateX(-100%);
+  transition:0.3s;
+  overflow-y:auto;
+}
+
+.side-menu.active{
+  transform:translateX(0);
+}
+
+.side-menu button{
+  display:block;
+  width:100%;
+  padding:15px;
+  margin-bottom:10px;
+  border:none;
+  border-radius:10px;
+  background:#334155;
+  color:white;
+  cursor:pointer;
+  text-align:left;
+  font-size:1rem;
+  transition:0.3s;
+}
+
+.side-menu button:hover{
+  background:#475569;
+  transform:translateX(5px);
+}
+
+.menu-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1998;
+}
+
+.menu-overlay.active{
+  display:block;
+}
+
+.container{
+  width:92%;
+  max-width:1300px;
+  margin:auto;
+  padding:30px 0;
+}
+
+/* ACCOUNT */
+
+.auth-box{
+  background:#111827;
+  border:1px solid #334155;
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:30px;
+}
+
+.auth-box h2{
+  margin-bottom:20px;
+  color:#facc15;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#1e293b;
+  color:white;
+}
+
+textarea.input{
+  resize:none;
+}
+
+.btn{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.login-btn{
+  background:#22c55e;
+  color:black;
+}
+
+.login-btn:hover{
+  background:#4ade80;
+}
+
+.logout-btn{
+  background:#ef4444;
+  color:white;
+}
+
+.logout-btn:hover{
+  background:#f87171;
+}
+
+.user-panel{
+  margin-top:20px;
+  background:#14532d;
+  border-radius:12px;
+  padding:20px;
+  display:none;
+  line-height:1.8;
+}
+
+/* CREATE */
+
+.create-auction{
+  background:#111827;
+  border:1px solid #334155;
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:30px;
+}
+
+.create-auction h2{
+  color:#facc15;
+  margin-bottom:20px;
+}
+
+/* MARKET */
+
+.market-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#1e293b;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid #334155;
+}
+
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.art-title{
+  font-size:1.5rem;
+  margin-bottom:10px;
+}
+
+.owner{
+  color:#94a3b8;
+  margin-bottom:10px;
+}
+
+.description{
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.price{
+  color:#34d399;
+  font-size:1.3rem;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.payment-box{
+  background:#111827;
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:15px;
+  line-height:1.8;
+}
+
+.payment-box strong{
+  color:#facc15;
+}
+
+.auction-box{
+  background:#0f172a;
+  border-radius:15px;
+  padding:15px;
+}
+
+.auction-box h3{
+  color:#facc15;
+  margin-bottom:15px;
+}
+
+.bid-input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin:12px 0;
+  background:#334155;
+  color:white;
+}
+
+.bid-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#f59e0b;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.bid-btn:hover{
+  background:#fbbf24;
+}
+
+.bid-btn:disabled{
+  background:#64748b;
+  cursor:not-allowed;
+}
+
+.buy-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:12px;
+  background:#ec4899;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.buy-btn:hover{
+  background:#f472b6;
+}
+
+.status{
+  margin-top:15px;
+}
+
+.history{
+  margin-top:20px;
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+}
+
+.history h4{
+  margin-bottom:10px;
+  color:#facc15;
+}
+
+.history ul{
+  list-style:none;
+  max-height:220px;
+  overflow-y:auto;
+}
+
+.history li{
+  padding:8px 0;
+  border-bottom:1px solid #334155;
+  color:#cbd5e1;
+  font-size:0.92rem;
+}
+
+.timer{
+  margin:12px 0;
+  color:#fb7185;
+  font-weight:bold;
+}
+
+footer{
+  margin-top:40px;
+  padding:20px;
+  text-align:center;
+  color:#94a3b8;
+  border-top:1px solid #334155;
+}
+
+@media screen and (max-width:768px){
+
+  .container{
+    width:95%;
+    padding:15px 0;
+  }
+
+  header{
+    padding:20px 10px;
+  }
+
+  header h1{
+    font-size:1.5rem;
+  }
+
+  header p{
+    font-size:0.9rem;
+  }
+
+  .auth-box,
+  .create-auction{
+    padding:15px;
+    border-radius:14px;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .market-grid{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .card{
+    width:100%;
+  }
+
+  .card img{
+    height:200px;
+  }
+
+  .card-content{
+    padding:15px;
+  }
+
+  .art-title{
+    font-size:1.2rem;
+  }
+
+  .description{
+    font-size:0.95rem;
+  }
+
+  .price{
+    font-size:1.1rem;
+  }
+
+  .input,
+  .bid-input{
+    width:100%;
+    font-size:16px;
+    padding:14px;
+  }
+
+  .btn,
+  .bid-btn,
+  .buy-btn{
+    width:100%;
+    min-height:48px;
+    font-size:16px;
+  }
+
+  .user-panel{
+    padding:15px;
+  }
+
+  .user-panel div{
+    width:100%;
+  }
+
+  .payment-box{
+    font-size:0.9rem;
+  }
+
+  .history{
+    padding:12px;
+  }
+
+  .history li{
+    font-size:0.85rem;
+  }
+
+  .timer{
+    font-size:1rem;
+  }
+
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+.card,
+.auth-box,
+.create-auction{
+  width:100%;
+}
+
+input,
+textarea,
+select,
+button{
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+.navbar{
+  display:none;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.card-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.card-actions button{
+  flex:1;
+  min-width:130px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.pin-btn{
+  background:#f59e0b;
+  color:#0f172a;
+}
+
+.pin-btn.active{
+  background:#facc15;
+  color:#111;
+}
+
+.view-btn{
+  background:#2563eb;
+  color:white;
+}
+
+.card .pinned-badge{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#facc15;
+  color:#111;
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:0.95rem;
+  display:none;
+  z-index:1;
+}
+
+.card[data-pinned="true"] .pinned-badge{
+  display:block;
+}
+
+.img-clickable{
+  cursor:pointer;
+}
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  z-index:1000;
+}
+
+.modal-overlay.active{
+  display:flex;
+}
+
+.modal-card{
+  width:100%;
+  max-width:900px;
+  background:#0f111a;
+  border:1px solid #334155;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#111827;
+}
+
+.modal-header h3{
+  margin:0;
+  color:#facc15;
+}
+
+.modal-close{
+  border:none;
+  background:none;
+  color:white;
+  font-size:1.6rem;
+  cursor:pointer;
+}
+
+.modal-body{
+  padding:20px;
+}
+
+.modal-body img{
+  width:100%;
+  height:auto;
+  border-radius:14px;
+  display:block;
+}
+
+.modal-info{
+  margin-top:15px;
+  color:#cbd5e1;
+  line-height:1.6;
+}
+
+.pinned-empty,
+.market-empty{
+  padding:20px;
+  background:#111827;
+  border-radius:18px;
+  border:1px solid #334155;
+  grid-column:1/-1;
+  text-align:center;
+  color:#cbd5e1;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="hamburger-menu" id="hamburgerBtn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <h1>🎨 Adopted Art Market</h1>
+  <p>ระบบประมูลภาพวาดออนไลน์</p>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="side-menu" id="sideMenu">
+  <button id="navLoginBtn" onclick="showPage('loginPage'); toggleMenu()">🔐 เข้าสู่ระบบ</button>
+  <button onclick="showPage('marketPage'); toggleMenu()">🏪 ตลาดประมูล</button>
+  <button onclick="showPage('createPage'); toggleMenu()">🖼 ลงภาพประมูล</button>
+  <button onclick="showPage('pinnedPage'); toggleMenu()">📌 ปักหมุด</button>
+  <button onclick="showPage('historyPage'); toggleMenu()">📋 ประวัติการประมูล</button>
+  <button onclick="showPage('profilePage'); toggleMenu()">👤 บัญชี</button>
+  <button onclick="logout(); toggleMenu()">🚪 ออกจากระบบ</button>
+</nav>
+
+<div class="container">
+
+    <!-- LOGIN / ACCOUNT -->
+  <div id="loginPage" class="page">
+  <div class="auth-box">
+
+    <h2>🔐 ระบบบัญชีผู้ใช้</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        id="fullname"
+        class="input"
+        placeholder="ชื่อ - นามสกุลจริง"
+      >
+
+      <input
+        type="text"
+        id="username"
+        class="input"
+        placeholder="ชื่อผู้ใช้"
+      >
+
+      <input
+        type="email"
+        id="email"
+        class="input"
+        placeholder="อีเมล"
+      >
+
+      <input
+        type="password"
+        id="password"
+        class="input"
+        placeholder="รหัสผ่าน"
+      >
+
+      <input
+        type="text"
+        id="phone"
+        class="input"
+        placeholder="เบอร์โทรศัพท์"
+      >
+
+      <input
+        type="text"
+        id="address"
+        class="input"
+        placeholder="ที่อยู่"
+      >
+
+    </div>
+
+    <button
+      class="btn login-btn"
+      onclick="login()"
+      style="margin-top:15px;"
+    >
+      สมัคร / เข้าสู่ระบบ
+    </button>
+
+    <button
+      class="btn logout-btn"
+      id="logoutBtn"
+      onclick="logout()"
+      style="margin-top:15px;display:none;"
+    >
+      ออกจากระบบ
+    </button>
+
+    <div
+      class="user-panel"
+      id="userPanel"
+    ></div>
+    </div>
+
+  </div>
+
+  <!-- CREATE AUCTION -->
+  <div id="createPage" class="page">
+     <div class="create-auction">
+       <h2>🖼 สร้างการประมูล</h2>
+
+      <div class="form-grid">
+
+      <input
+        type="text"
+        id="artTitle"
+        class="input"
+        placeholder="ชื่อภาพ"
+      >
+
+      <input
+        type="text"
+        id="artOwner"
+        class="input"
+        placeholder="ชื่อเจ้าของภาพ"
+      >
+
+      <input
+        type="number"
+        id="startPrice"
+        class="input"
+        placeholder="ราคาเริ่มต้น"
+      >
+
+      <input
+        type="number"
+        id="autoBuyPrice"
+        class="input"
+        placeholder="ราคา N/A Auto Buy"
+      >
+
+      <input
+        type="number"
+        id="auctionTime"
+        class="input"
+        placeholder="เวลาประมูล (วินาที)"
+      >
+
+      <input
+        type="file"
+        id="imageFile"
+        class="input"
+        accept="image/*"
+      >
+        </div>
+
+    <textarea
+      id="description"
+      class="input"
+      placeholder="รายละเอียดภาพ"
+      style="margin-top:15px;height:120px;"
+    ></textarea>
+
+    <select
+      id="paymentMethod"
+      class="input"
+      style="margin-top:15px;"
+      onchange="handlePaymentMethodChange()"
+    >
+      <option value="">
+        เลือกช่องทางการชำระเงิน
+      </option>
+
+      <option value="ธนาคาร">
+        โอนผ่านธนาคาร
+      </option>
+
+      <option value="พร้อมเพย์">
+        พร้อมเพย์
+      </option>
+
+      <option value="TrueMoney Wallet">
+        TrueMoney Wallet
+      </option>
+
+      <option value="PayPal">
+        PayPal
+      </option>
+
+    </select>
+
+    <select
+      id="bankName"
+      class="input"
+      style="margin-top:15px; display:none;"
+    >
+      <option value="">
+        เลือกชื่อธนาคาร
+      </option>
+
+      <option value="ธนาคารกรุงเทพ">
+        ธนาคารกรุงเทพ
+      </option>
+
+      <option value="ธนาคารกสิกรไทย">
+        ธนาคารกสิกรไทย
+      </option>
+
+      <option value="ธนาคารไทยพาณิชย์">
+        ธนาคารไทยพาณิชย์
+      </option>
+
+      <option value="ธนาคารกรุงไทย">
+        ธนาคารกรุงไทย
+      </option>
+
+      <option value="ธนาคารยูโอบี">
+        ธนาคารยูโอบี
+      </option>
+
+      <option value="ธนาคารอาคม">
+        ธนาคารอาคม
+      </option>
+
+      <option value="ธนาคารซิตี้แบงก์">
+        ธนาคารซิตี้แบงก์
+      </option>
+
+      <option value="ธนาคารทีเอমบี">
+        ธนาคารทีเอมบี
+      </option>
+
+      <option value="ธนาคารซูมี">
+        ธนาคารซูมี
+      </option>
+
+      <option value="ธนาคารสแตนดาร์ดชาร์เตอร์ด">
+        ธนาคารสแตนดาร์ดชาร์เตอร์ด
+      </option>
+
+    </select>
+
+    <input
+      type="text"
+      id="paymentDetail"
+      class="input"
+      placeholder="เลขบัญชี / พร้อมเพย์ / อีเมล PayPal"
+      style="margin-top:15px;"
+    >
+
+    <button
+      class="btn login-btn"
+      style="margin-top:15px;"
+      onclick="createAuction()"
+    >
+      สร้างการประมูล
+    </button>
+
+  </div>
+  </div>
+
+  <div id="profilePage" class="page">
+    <div class="auth-box">
+
+      <h2>👤 ข้อมูลบัญชี</h2>
+
+      <div id="profileContent">
+
+        ยังไม่ได้เข้าสู่ระบบ
+
+      </div>
+
+    </div>
+   </div>
+
+  <div id="pinnedPage" class="page">
+    <h2 style="margin-bottom:20px;color:#facc15;">
+      📌 รูปปักหมุด
+    </h2>
+    <div class="market-grid" id="pinnedGrid">
+      <div class="status pinned-empty">
+        คุณยังไม่มีรูปที่ปักหมุด
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="historyPage" class="page">
+    <div class="auth-box">
+      <h2>📋 ประวัติการประมูล</h2>
+      <div id="historyContent" style="line-height:2;">
+        ยังไม่มีประวัติการประมูล
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKET -->
+  <div id="marketPage" class="page">
+
+<h2 style="margin-bottom:20px;color:#facc15;">
+🏪 ตลาดประมูล
+</h2>
+
+<div class="market-grid" id="marketGrid">
+  <div class="status market-empty">
+    ยังไม่มีการประมูลในขณะนี้
+  </div>
+</div>
+
+</div>
+
+<div
+  id="imageModal"
+  class="modal-overlay"
+  onclick="closeImageModal(event)"
+>
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>ดูรูปภาพ</h3>
+      <button
+        class="modal-close"
+        onclick="closeImageModal(event)"
+      >
+        ✕
+      </button>
+    </div>
+    <div class="modal-body">
+      <img src="" alt="Full view">
+      <div class="modal-info"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  © 2026 Adopted Art Market
+</footer>
+
+<script>
+
+let currentUser = null;
+
+const successSound =
+  new Audio(
+    "https://www.soundjay.com/buttons/sounds/button-3.mp3"
+  );
+
+const pinnedItems = {};
+
+let auctionHistory = [];
+
+loadUser();
+loadAuctionHistory();
+loadAuctions();
+
+/* HAMBURGER MENU */
+
+function toggleMenu(){
+  const hamburger = document.getElementById("hamburgerBtn");
+  const sideMenu = document.getElementById("sideMenu");
+  const overlay = document.getElementById("menuOverlay");
+
+  hamburger.classList.toggle("active");
+  sideMenu.classList.toggle("active");
+  overlay.classList.toggle("active");
+}
+
+/* AUCTION HISTORY */
+
+function loadAuctionHistory(){
+  const saved = localStorage.getItem("auctionHistory");
+  auctionHistory = saved ? JSON.parse(saved) : [];
+}
+
+function saveAuctionHistory(){
+  localStorage.setItem("auctionHistory", JSON.stringify(auctionHistory));
+}
+
+// ACCOUNTS (stored separately so we can detect duplicates)
+function loadAccounts(){
+  const saved = localStorage.getItem("auctionAccounts");
+  return saved ? JSON.parse(saved) : [];
+}
+
+function saveAccounts(accounts){
+  localStorage.setItem("auctionAccounts", JSON.stringify(accounts));
+}
+
+// AUCTIONS (persist auctions so they survive page reload)
+let auctions = [];
+
+function saveAuctions(){
+  localStorage.setItem("auctionItems", JSON.stringify(auctions));
+}
+
+function loadAuctions(){
+  const saved = localStorage.getItem("auctionItems");
+  auctions = saved ? JSON.parse(saved) : [];
+
+  const marketGrid = document.getElementById("marketGrid");
+  // render each auction
+  auctions.forEach(a => {
+    renderAuction(a);
+    // start timer if not closed
+    if(!a.closed){
+      // if endTime already passed, mark closed
+      if(Date.now() >= a.endTime){
+        // render closed state for this auction
+        const idx = auctions.findIndex(x=>x.id === a.id);
+        if(idx !== -1){
+          auctions[idx].closed = true;
+        }
+      } else {
+        startTimer(a.id, a.endTime);
+      }
+    }
+    // update pin button state
+    updatePinButton(a.id);
+  });
+
+  // if no auctions, ensure empty message remains
+  if(auctions.length === 0){
+    const empty = marketGrid.querySelector('.market-empty');
+    if(!empty){
+      marketGrid.innerHTML = '<div class="status market-empty">ยังไม่มีการประมูลในขณะนี้</div>';
+    }
+  }
+}
+
+function renderAuction(a){
+  const auctionId = a.id;
+  const marketGrid = document.getElementById("marketGrid");
+
+  const emptyMessage = marketGrid.querySelector('.market-empty');
+  if(emptyMessage) emptyMessage.remove();
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.dataset.auctionId = auctionId;
+  card.dataset.title = a.title;
+  card.dataset.owner = a.owner;
+  card.dataset.image = a.image;
+  card.dataset.currentPrice = a.currentPrice;
+  card.dataset.autoBuyPrice = a.autoBuyPrice;
+  card.dataset.description = a.description;
+  card.dataset.paymentMethod = a.paymentMethod;
+  card.dataset.paymentDetail = a.paymentDetail;
+  card.dataset.pinned = a.pinned ? "true" : "false";
+
+  const currentPriceDisplay = (a.currentPrice || 0).toLocaleString();
+  const topBidder = a.topBidder || 'ยังไม่มี';
+  const timeRemaining = Math.max(0, Math.ceil((a.endTime - Date.now())/1000));
+
+  card.innerHTML = `\n\n  <div class="pinned-badge">ปักหมุด</div>\n\n  <img\n    src="${a.image}"\n    alt="${a.title}"\n    class="img-clickable"\n    onclick="viewImage(${auctionId})"\n  >\n\n  <div class="card-content">\n\n    <h2 class="art-title">\n      ${a.title}\n    </h2>\n\n    <p class="owner">\n      👤 เจ้าของ: ${a.owner}\n    </p>\n\n    <p class="description">\n      ${a.description}\n    </p>\n\n    <div class="price">\n      ราคาเริ่มต้น:\n      ${currentPriceDisplay} บาท\n    </div>\n\n    <p style="margin-bottom:15px; color:#f472b6; font-weight:bold;">\n      ⚡ N/A Auto Buy:\n      ${Number(a.autoBuyPrice || 0).toLocaleString()} บาท\n    </p>\n\n    <div class="payment-box">\n\n      <strong>\n        💳 ช่องทางชำระเงิน\n      </strong>\n\n      <br><br>\n\n      วิธีชำระ:\n      ${a.paymentMethod}\n\n      <br>\n\n      รายละเอียด:\n      ${a.paymentDetail}\n\n    </div>\n\n    <div class="auction-box">\n\n      <h3>\n        🔥 ระบบประมูล\n      </h3>\n\n      <p>\n        ราคาปัจจุบัน:\n        <span id="bid${auctionId}">\n          ${currentPriceDisplay}\n        </span>\n        บาท\n      </p>\n\n      <p style="margin-top:10px;">\n        👑 ผู้ประมูลสูงสุด:\n        <span id="topBidder${auctionId}">\n          ${topBidder}\n        </span>\n      </p>\n\n      <div class="timer">\n        ⏰ เหลือเวลา:\n        <span id="timer${auctionId}">\n          ${timeRemaining}\n        </span>\n        วินาที\n      </div>\n\n      <input\n        type="number"\n        id="input${auctionId}"\n        class="bid-input"\n        value="${Math.ceil((a.currentPrice||0) * 1.10)}"\n        min="${Math.ceil((a.currentPrice||0) * 1.10)}"\n        oninput="updateBidPreview(${auctionId})"\n      >\n\n      <button\n        class="bid-btn"\n        id="button${auctionId}"\n        onclick="placeBid(${auctionId})"\n      >\n        ประมูลภาพ\n      </button>\n\n      <button\n        class="buy-btn"\n        id="buyButton${auctionId}"\n        onclick="autoBuy(${auctionId}, ${Number(a.autoBuyPrice||0)})"\n      > \n        ⚡ ซื้อทันที\n      </button>\n\n      <div class="card-actions">\n        <button\n          type="button"\n          class="view-btn"\n          onclick="viewImage(${auctionId})"\n        >\n          🔎 ดูเต็ม\n        </button>\n        <button\n          type="button"\n          class="pin-btn"\n          id="pinBtn${auctionId}"\n          onclick="togglePin(${auctionId})"\n        >\n          📌 ปักหมุด\n        </button>\n      </div>\n\n      <div class="status" id="status${auctionId}"></div>\n\n      <div class="history">\n\n        <h4>\n          📜 ประวัติการประมูล\n        </h4>\n\n        <ul id="history${auctionId}">\n        </ul>\n\n      </div>\n\n    </div>\n\n  </div>\n  `;
+
+  // populate history if any
+  if(a.history && a.history.length){
+    const hist = card.querySelector(`#history${auctionId}`);
+    a.history.forEach(h => {
+      const li = document.createElement('li');
+      const time = new Date(h.timestamp).toLocaleTimeString('th-TH');
+      if(h.type === 'autobuy'){
+        li.innerHTML = `⚡ ${h.fullname} ใช้ N/A Auto Buy ซื้อทันที ${Number(h.amount).toLocaleString()} บาท (${time})`;
+      } else {
+        li.innerHTML = `💰 ${h.fullname} ประมูล ${Number(h.amount).toLocaleString()} บาท (${time})`;
+      }
+      hist.appendChild(li);
+    });
+  }
+
+  // if auction is closed, disable controls
+  if(a.closed){
+    const btn = card.querySelector(`#button${auctionId}`);
+    if(btn) btn.disabled = true;
+    const input = card.querySelector(`#input${auctionId}`);
+    if(input) input.disabled = true;
+    const buyBtn = card.querySelector(`#buyButton${auctionId}`);
+    if(buyBtn) buyBtn.style.display = 'none';
+    const status = card.querySelector(`#status${auctionId}`);
+    if(status){
+      status.innerHTML = `🏆 ปิดประมูลแล้ว<br><br> ผู้ชนะ: ${a.topBidder || 'ยังไม่มี'}`;
+      status.style.color = '#facc15';
+    }
+  }
+
+  marketGrid.prepend(card);
+}
+
+function addToHistory(type, data){
+  if(!currentUser) return;
+
+  const historyEntry = {
+    id: Date.now(),
+    type: type,
+    username: currentUser.username,
+    fullname: currentUser.fullname,
+    artTitle: data.title,
+    artOwner: data.owner,
+    amount: data.amount,
+    timestamp: new Date().toLocaleString("th-TH"),
+    date: new Date(),
+  };
+
+  auctionHistory.unshift(historyEntry);
+  saveAuctionHistory();
+  renderHistoryPage();
+}
+
+function renderHistoryPage(){
+  const historyContent = document.getElementById("historyContent");
+
+  if(!currentUser){
+    historyContent.innerHTML = "กรุณาเข้าสู่ระบบเพื่อดูประวัติการประมูล";
+    return;
+  }
+
+  const userHistory = auctionHistory.filter(h => h.username === currentUser.username);
+
+  if(userHistory.length === 0){
+    historyContent.innerHTML = "ยังไม่มีประวัติการประมูล";
+    return;
+  }
+
+  let html = '<table style="width:100%; border-collapse:collapse;">';
+  html += '<tr style="background:#334155; padding:10px;">';
+  html += '<th style="padding:10px; text-align:left; border-bottom:1px solid #475569;">ประเภท</th>';
+  html += '<th style="padding:10px; text-align:left; border-bottom:1px solid #475569;">ชื่อภาพ</th>';
+  html += '<th style="padding:10px; text-align:left; border-bottom:1px solid #475569;">เจ้าของ</th>';
+  html += '<th style="padding:10px; text-align:left; border-bottom:1px solid #475569;">ราคา (บาท)</th>';
+  html += '<th style="padding:10px; text-align:left; border-bottom:1px solid #475569;">วันเวลา</th>';
+  html += '</tr>';
+
+  userHistory.forEach(record => {
+    const typeIcon = record.type === "bid" ? "💰 ประมูล" : "⚡ ซื้อทันที";
+    const typeColor = record.type === "bid" ? "#f59e0b" : "#f472b6";
+
+    html += '<tr style="border-bottom:1px solid #334155;">';
+    html += `<td style="padding:10px; color:${typeColor}; font-weight:bold;">${typeIcon}</td>`;
+    html += `<td style="padding:10px;">${record.artTitle}</td>`;
+    html += `<td style="padding:10px;">${record.artOwner}</td>`;
+    html += `<td style="padding:10px; color:#34d399;">${record.amount.toLocaleString()}</td>`;
+    html += `<td style="padding:10px; color:#94a3b8; font-size:0.9rem;">${record.timestamp}</td>`;
+    html += '</tr>';
+  });
+
+  html += '</table>';
+
+  historyContent.innerHTML = html;
+}
+
+/* ACCOUNT */
+
+function login(){
+
+  const fullname =
+    document.getElementById("fullname").value;
+
+  const username =
+    document.getElementById("username").value;
+
+  const email =
+    document.getElementById("email").value;
+
+  const password =
+    document.getElementById("password").value;
+
+  const phone =
+    document.getElementById("phone").value;
+
+  const address =
+    document.getElementById("address").value;
+
+  if(
+    fullname.trim() === "" ||
+    username.trim() === "" ||
+    email.trim() === "" ||
+    password.trim() === "" ||
+    phone.trim() === "" ||
+    address.trim() === ""
+  ){
+    alert("กรุณากรอกข้อมูลให้ครบ");
+    return;
+  }
+
+  if(password.length < 8){
+
+    alert("รหัสผ่านต้องอย่างน้อย 8 ตัว");
+    return;
+  }
+
+  // Normalize helper for comparisons
+  const normalize = (s) => (s || "").toString().trim().toLowerCase().replace(/\s+/g, " ");
+
+  const accounts = loadAccounts();
+
+  // Try to find existing account with same email, fullname, phone and address
+  const existing = accounts.find(acc =>
+    normalize(acc.email) === normalize(email) &&
+    normalize(acc.fullname) === normalize(fullname) &&
+    normalize(acc.phone) === normalize(phone) &&
+    normalize(acc.address) === normalize(address)
+  );
+
+  if(existing){
+    // Reuse existing account
+    currentUser = existing;
+    localStorage.setItem("auctionUser", JSON.stringify(currentUser));
+    alert("พบบัญชีเดิม — เข้าสู่ระบบด้วยบัญชีที่มีอยู่แล้ว");
+  } else {
+    // Create new account and save to accounts list
+    currentUser = {
+      fullname,
+      username,
+      email,
+      phone,
+      address,
+      memberId: "AAM-" + Math.floor(100000 + Math.random() * 900000),
+      verified: true,
+      joinDate: new Date().toLocaleDateString("th-TH")
+    };
+
+    accounts.push(currentUser);
+    saveAccounts(accounts);
+    localStorage.setItem("auctionUser", JSON.stringify(currentUser));
+    alert("สร้างบัญชีใหม่และเข้าสู่ระบบเรียบร้อย");
+  }
+
+  showUser();
+  showPage("marketPage");
+  loadProfile();
+
+}
+
+function logout(){
+
+  localStorage.removeItem("auctionUser");
+
+  currentUser = null;
+
+  document.getElementById(
+    "userPanel"
+  ).style.display = "none";
+
+  document.getElementById(
+    "logoutBtn"
+  ).style.display = "none";
+
+  const navLogin = document.getElementById("navLoginBtn");
+  if(navLogin) navLogin.style.display = "block";
+
+  // Close menu
+  const hamburger = document.getElementById("hamburgerBtn");
+  const sideMenu = document.getElementById("sideMenu");
+  const overlay = document.getElementById("menuOverlay");
+  hamburger.classList.remove("active");
+  sideMenu.classList.remove("active");
+  overlay.classList.remove("active");
+
+  showPage("loginPage");
+}
+
+function loadUser(){
+
+  const savedUser =
+    localStorage.getItem("auctionUser");
+
+  if(savedUser){
+
+    currentUser =
+      JSON.parse(savedUser);
+
+    showUser();
+  } else {
+    document.getElementById(
+      "userPanel"
+    ).style.display = "none";
+
+    document.getElementById(
+      "logoutBtn"
+    ).style.display = "none";
+
+    const navLogin = document.getElementById("navLoginBtn");
+    if(navLogin) navLogin.style.display = "block";
+  }
+
+  showPage(
+    currentUser ? "marketPage" : "loginPage"
+  );
+
+  if(currentUser){
+    loadProfile();
+  }
+}
+
+function showUser(){
+
+  const panel =
+    document.getElementById("userPanel");
+
+  panel.style.display = "block";
+
+  document.getElementById("logoutBtn")
+    .style.display = "block";
+
+  const navLogin = document.getElementById("navLoginBtn");
+  if(navLogin) navLogin.style.display = "none";
+
+  panel.innerHTML = `
+
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+  ">
+
+    <div>
+
+      <h3 style="
+        color:#4ade80;
+        margin-bottom:10px;
+      ">
+        ✅ ยืนยันตัวตนแล้ว
+      </h3>
+
+      <p>👤 ${currentUser.fullname}</p>
+      <p>🆔 @${currentUser.username}</p>
+      <p>📧 ${currentUser.email}</p>
+      <p>📱 ${currentUser.phone}</p>
+      <p>🏠 ${currentUser.address}</p>
+      <p>🎫 Member ID: ${currentUser.memberId}</p>
+      <p>📅 สมัครเมื่อ: ${currentUser.joinDate}</p>
+
+    </div>
+
+    <div style="
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      background:#22c55e;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2rem;
+      font-weight:bold;
+      color:black;
+    ">
+      ${currentUser.username
+        .charAt(0)
+        .toUpperCase()}
+    </div>
+
+  </div>
+  `;
+}
+
+/* IMAGE */
+
+function convertImage(file){
+
+  return new Promise((resolve)=>{
+
+    const reader =
+      new FileReader();
+
+    reader.onload = function(e){
+
+      resolve(e.target.result);
+    };
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+/* PAYMENT METHOD HANDLER */
+
+function handlePaymentMethodChange(){
+
+  const paymentMethod = document.getElementById("paymentMethod").value;
+  const bankSelect = document.getElementById("bankName");
+  const paymentDetail = document.getElementById("paymentDetail");
+
+  if(paymentMethod === "ธนาคาร"){
+    bankSelect.style.display = "block";
+    paymentDetail.placeholder = "เลขบัญชี";
+  } else {
+    bankSelect.style.display = "none";
+    bankSelect.value = "";
+
+    if(paymentMethod === "พร้อมเพย์"){
+      paymentDetail.placeholder = "เบอร์โทรศัพท์";
+    } else if(paymentMethod === "TrueMoney Wallet"){
+      paymentDetail.placeholder = "เบอร์โทรศัพท์";
+    } else if(paymentMethod === "PayPal"){
+      paymentDetail.placeholder = "อีเมล PayPal";
+    } else {
+      paymentDetail.placeholder = "เลขบัญชี / พร้อมเพย์ / อีเมล PayPal";
+    }
+  }
+}
+
+/* CREATE AUCTION */
+
+async function createAuction(){
+
+  if(!currentUser){
+
+    alert("กรุณาเข้าสู่ระบบก่อน");
+    return;
+  }
+
+  const title =
+    document.getElementById("artTitle").value;
+
+  const owner =
+    document.getElementById("artOwner").value;
+
+  const price =
+    parseInt(
+      document.getElementById("startPrice").value
+    );
+
+  const autoBuyPrice =
+    parseInt(
+      document.getElementById("autoBuyPrice").value
+    );
+
+  const time =
+    parseInt(
+      document.getElementById("auctionTime").value
+    );
+
+  const description =
+    document.getElementById("description").value;
+
+  const paymentMethod =
+    document.getElementById("paymentMethod").value;
+
+  const paymentDetail =
+    document.getElementById("paymentDetail").value;
+
+  const bankName =
+    document.getElementById("bankName").value;
+
+  const imageInput =
+    document.getElementById("imageFile");
+
+  const file =
+    imageInput.files[0];
+
+  if(
+    title.trim() === "" ||
+    owner.trim() === "" ||
+    description.trim() === "" ||
+    paymentMethod.trim() === "" ||
+    paymentDetail.trim() === "" ||
+    (paymentMethod === "ธนาคาร" && bankName.trim() === "") ||
+    isNaN(price) ||
+    isNaN(autoBuyPrice) ||
+    isNaN(time) ||
+    !file
+  ){
+    alert("กรุณากรอกข้อมูลให้ครบ");
+    return;
+  }
+
+  // Combine bank name and account number for bank transfers
+  let finalPaymentDetail = paymentDetail;
+  if(paymentMethod === "ธนาคาร"){
+    finalPaymentDetail = `${bankName} - ${paymentDetail}`;
+  }
+
+  const image =
+    await convertImage(file);
+
+  const auctionId =
+    Date.now();
+
+  const endTime =
+    Date.now() + (time * 1000);
+
+  const minimumBid =
+    Math.ceil(price * 1.10);
+
+  const card =
+    document.createElement("div");
+
+  card.className = "card";
+  card.dataset.auctionId = auctionId;
+  card.dataset.title = title;
+  card.dataset.owner = owner;
+  card.dataset.image = image;
+  card.dataset.currentPrice = price;
+  card.dataset.autoBuyPrice = autoBuyPrice;
+  card.dataset.description = description;
+  card.dataset.paymentMethod = paymentMethod;
+  card.dataset.paymentDetail = finalPaymentDetail;
+  card.dataset.pinned = "false";
+
+  card.innerHTML = `
+
+  <div class="pinned-badge">ปักหมุด</div>
+
+  <img
+    src="${image}"
+    alt="${title}"
+    class="img-clickable"
+    onclick="viewImage(${auctionId})"
+  >
+
+  <div class="card-content">
+
+    <h2 class="art-title">
+      ${title}
+    </h2>
+
+    <p class="owner">
+      👤 เจ้าของ: ${owner}
+    </p>
+
+    <p class="description">
+      ${description}
+    </p>
+
+    <div class="price">
+      ราคาเริ่มต้น:
+      ${price.toLocaleString()} บาท
+    </div>
+
+    <p style="
+      margin-bottom:15px;
+      color:#f472b6;
+      font-weight:bold;
+    ">
+      ⚡ N/A Auto Buy:
+      ${autoBuyPrice.toLocaleString()}
+      บาท
+    </p>
+
+    <div class="payment-box">
+
+      <strong>
+        💳 ช่องทางชำระเงิน
+      </strong>
+
+      <br><br>
+
+      วิธีชำระ:
+      ${paymentMethod}
+
+      <br>
+
+      รายละเอียด:
+      ${paymentDetail}
+
+    </div>
+
+    <div class="auction-box">
+
+      <h3>
+        🔥 ระบบประมูล
+      </h3>
+
+      <p>
+        ราคาปัจจุบัน:
+        <span id="bid${auctionId}">
+          ${price}
+        </span>
+        บาท
+      </p>
+
+      <p style="margin-top:10px;">
+        👑 ผู้ประมูลสูงสุด:
+        <span id="topBidder${auctionId}">
+          ยังไม่มี
+        </span>
+      </p>
+
+      <div class="timer">
+        ⏰ เหลือเวลา:
+        <span id="timer${auctionId}">
+          ${time}
+        </span>
+        วินาที
+      </div>
+
+      <input
+        type="number"
+        id="input${auctionId}"
+        class="bid-input"
+        value="${minimumBid}"
+        min="${minimumBid}"
+        oninput="updateBidPreview(${auctionId})"
+      >
+
+      <button
+        class="bid-btn"
+        id="button${auctionId}"
+        onclick="placeBid(${auctionId})"
+      >
+        ประมูลภาพ
+      </button>
+
+      <button
+        class="buy-btn"
+        id="buyButton${auctionId}"
+        onclick="
+          autoBuy(
+           ${auctionId},
+           ${autoBuyPrice}
+          )
+        "
+      > 
+        ⚡ ซื้อทันที
+      </button>
+
+      <div class="card-actions">
+        <button
+          type="button"
+          class="view-btn"
+          onclick="viewImage(${auctionId})"
+        >
+          🔎 ดูเต็ม
+        </button>
+        <button
+          type="button"
+          class="pin-btn"
+          id="pinBtn${auctionId}"
+          onclick="togglePin(${auctionId})"
+        >
+          📌 ปักหมุด
+        </button>
+      </div>
+
+      <div
+        class="status"
+        id="status${auctionId}"
+      ></div>
+
+      <div class="history">
+
+        <h4>
+          📜 ประวัติการประมูล
+        </h4>
+
+        <ul id="history${auctionId}">
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+  `;
+
+  const marketGrid =
+    document.getElementById("marketGrid");
+
+  const emptyMessage =
+    marketGrid.querySelector(
+      ".market-empty"
+    );
+
+  if(emptyMessage){
+    emptyMessage.remove();
+  }
+
+  marketGrid.prepend(card);
+
+  startTimer(auctionId, endTime);
+
+  // Save auction to persistent list
+  const auctionObj = {
+    id: auctionId,
+    title,
+    owner,
+    image,
+    currentPrice: price,
+    autoBuyPrice,
+    description,
+    paymentMethod,
+    paymentDetail: finalPaymentDetail,
+    endTime,
+    topBidder: null,
+    history: [],
+    pinned: false,
+    closed: false
+  };
+
+  auctions.push(auctionObj);
+  saveAuctions();
+
+  clearCreateForm();
+}
+
+/* BID */
+
+function placeBid(id){
+
+  if(!currentUser){
+
+    alert("กรุณาเข้าสู่ระบบ");
+    return;
+  }
+
+  const bid =
+    document.getElementById("bid"+id);
+
+  const input =
+    document.getElementById("input"+id);
+
+  const topBidder =
+    document.getElementById("topBidder"+id);
+
+  const history =
+    document.getElementById("history"+id);
+
+  const status =
+    document.getElementById("status"+id);
+
+  const currentValue =
+    parseInt(
+      bid.innerText.replace(/,/g,'')
+    );
+
+  const newBid =
+    parseInt(input.value);
+
+  if(isNaN(newBid)){
+
+    status.innerHTML =
+      "❌ กรุณาใส่ราคา";
+
+    status.style.color = "red";
+
+    return;
+  }
+
+  const minimumBid =
+    Math.ceil(currentValue * 1.10);
+
+  if(newBid < minimumBid){
+
+    status.innerHTML =
+      "❌ ต้องเพิ่มขั้นต่ำ " +
+      minimumBid.toLocaleString() +
+      " บาท";
+
+    status.style.color = "red";
+
+    return;
+  }
+
+  bid.innerText =
+    newBid.toLocaleString();
+
+  topBidder.innerText =
+    currentUser.fullname;
+
+  status.innerHTML =
+    "✅ ประมูลสำเร็จ";
+
+  status.style.color =
+    "#10b981";
+
+  const time =
+    new Date()
+    .toLocaleTimeString("th-TH");
+
+  history.innerHTML =
+    `
+    <li>
+      💰 ${currentUser.fullname}
+      ประมูล
+      ${newBid.toLocaleString()} บาท
+      (${time})
+    </li>
+    `
+    + history.innerHTML;
+
+  input.value =
+    Math.ceil(newBid * 1.10);
+
+  // Add to auction history
+  const card = document.querySelector(`[data-auction-id="${id}"]`);
+  if(card){
+    addToHistory("bid", {
+      title: card.dataset.title,
+      owner: card.dataset.owner,
+      amount: newBid,
+    });
+  }
+
+  successSound.currentTime = 0;
+  successSound.play().catch(()=>{});
+
+  // update persisted auction
+  const idx = auctions.findIndex(a => a.id === id);
+  if(idx !== -1){
+    auctions[idx].currentPrice = newBid;
+    auctions[idx].topBidder = currentUser.fullname;
+    auctions[idx].history = auctions[idx].history || [];
+    auctions[idx].history.unshift({ type: 'bid', fullname: currentUser.fullname, amount: newBid, timestamp: new Date().toISOString() });
+    saveAuctions();
+  }
+
+}
+
+/* AUTO BUY */
+
+function autoBuy(id,price){
+
+  if(!currentUser){
+
+    alert("กรุณาเข้าสู่ระบบ");
+    return;
+  }
+
+  const bid =
+    document.getElementById(
+      "bid"+id
+    );
+
+  const topBidder =
+    document.getElementById(
+      "topBidder"+id
+    );
+
+  const history =
+    document.getElementById(
+      "history"+id
+    );
+
+  const status =
+    document.getElementById(
+      "status"+id
+    );
+
+  const button =
+    document.getElementById(
+      "button"+id
+    );
+
+  bid.innerText =
+    price.toLocaleString();
+
+  topBidder.innerText =
+    currentUser.fullname;
+
+  const time =
+    new Date()
+    .toLocaleTimeString("th-TH");
+
+  history.innerHTML =
+    `
+    <li>
+      ⚡ ${currentUser.fullname}
+      ใช้ N/A Auto Buy
+      ซื้อทันที
+      ${price.toLocaleString()} บาท
+      (${time})
+    </li>
+    `
+    + history.innerHTML;
+
+  status.innerHTML =
+    `
+    🏆 ขายสำเร็จด้วย
+    N/A Auto Buy
+    `;
+
+  status.style.color =
+    "#f472b6";
+
+  button.disabled = true;
+
+  document.getElementById(
+    "input"+id
+  ).disabled = true;
+
+  document.getElementById(
+    "buyButton"+id
+  ).style.display = "none";
+
+  // Add to auction history
+  const card = document.querySelector(`[data-auction-id="${id}"]`);
+  if(card){
+    addToHistory("autobuy", {
+      title: card.dataset.title,
+      owner: card.dataset.owner,
+      amount: price,
+    });
+  }
+
+  successSound.currentTime = 0;
+  successSound.play().catch(()=>{});
+
+  // update persisted auction
+  const idx = auctions.findIndex(a => a.id === id);
+  if(idx !== -1){
+    auctions[idx].currentPrice = price;
+    auctions[idx].topBidder = currentUser.fullname;
+    auctions[idx].history = auctions[idx].history || [];
+    auctions[idx].history.unshift({ type: 'autobuy', fullname: currentUser.fullname, amount: price, timestamp: new Date().toISOString() });
+    auctions[idx].closed = true;
+    saveAuctions();
+  }
+
+}
+
+function updateBidPreview(id){
+
+  const currentBid =
+    parseInt(
+      document.getElementById(
+        "bid"+id
+      ).innerText.replace(/,/g,'')
+    );
+
+  const input =
+    document.getElementById(
+      "input"+id
+    );
+
+  const minimumBid =
+    Math.ceil(currentBid * 1.10);
+
+  if(
+    parseInt(input.value) < minimumBid
+  ){
+
+    input.value =
+      minimumBid;
+  }
+}
+
+/* TIMER */
+
+function startTimer(id,endTime){
+
+  const timer = setInterval(()=>{
+
+    const now =
+      Date.now();
+
+    const distance =
+      endTime - now;
+
+    const seconds =
+      Math.floor(distance / 1000);
+
+    if(seconds > 0){
+
+      document.getElementById(
+        "timer"+id
+      ).innerText = seconds;
+
+    }else{
+
+  clearInterval(timer);
+
+  document.getElementById(
+    "timer"+id
+  ).innerText = "0";
+
+  document.getElementById(
+    "button"+id
+  ).disabled = true;
+
+  const input =
+    document.getElementById(
+      "input"+id
+    );
+
+  if(input){
+    input.disabled = true;
+  }
+
+  const buyBtn =
+    document.getElementById(
+      "buyButton"+id
+    );
+
+  if(buyBtn){
+    buyBtn.style.display = "none";
+  }
+
+  document.getElementById(
+    "status"+id
+  ).innerHTML =
+  `
+  🏆 ปิดประมูลแล้ว<br><br>
+  ผู้ชนะ:
+  ${
+    document.getElementById(
+      "topBidder"+id
+    ).innerText
+  }
+  `;
+
+  document.getElementById(
+    "status"+id
+  ).style.color =
+  "#facc15";
+
+  // mark auction closed in storage
+  const idx = auctions.findIndex(a => a.id === id);
+  if(idx !== -1){
+    auctions[idx].closed = true;
+    saveAuctions();
+  }
+  if(pinnedItems[id]){
+    delete pinnedItems[id];
+    renderPinnedPage();
+  }
+}
+
+  },1000);
+}
+
+/* FORM */
+
+function clearCreateForm(){
+
+  document.getElementById("artTitle")
+    .value = "";
+
+  document.getElementById("artOwner")
+    .value = "";
+
+  document.getElementById("startPrice")
+    .value = "";
+
+  document.getElementById("autoBuyPrice")
+    .value = "";
+
+  document.getElementById("auctionTime")
+    .value = "";
+
+  document.getElementById("description")
+    .value = "";
+
+  document.getElementById("paymentMethod")
+    .value = "";
+
+  document.getElementById("bankName")
+    .value = "";
+
+  document.getElementById("bankName")
+    .style.display = "none";
+
+  document.getElementById("paymentDetail")
+    .value = "";
+
+  document.getElementById("paymentDetail")
+    .placeholder = "เลขบัญชี / พร้อมเพย์ / อีเมล PayPal";
+
+  document.getElementById("imageFile")
+    .value = "";
+}
+
+function togglePin(id){
+  const card = document.querySelector(
+    `[data-auction-id="${id}"]`
+  );
+
+  if(!card) return;
+
+  const pinned = card.dataset.pinned === "true";
+
+  if(pinned){
+    delete pinnedItems[id];
+    card.dataset.pinned = "false";
+  } else {
+    pinnedItems[id] = {
+      auctionId: id,
+      title: card.dataset.title,
+      owner: card.dataset.owner,
+      image: card.dataset.image,
+      currentPrice: card.dataset.currentPrice,
+      autoBuyPrice: card.dataset.autoBuyPrice,
+      description: card.dataset.description,
+      paymentMethod: card.dataset.paymentMethod,
+      paymentDetail: card.dataset.paymentDetail,
+    };
+    card.dataset.pinned = "true";
+  }
+
+  // update persisted auction pinned state
+  const idx = auctions.findIndex(a => a.id === id);
+  if(idx !== -1){
+    auctions[idx].pinned = card.dataset.pinned === 'true';
+    saveAuctions();
+  }
+
+  updatePinButton(id);
+  renderPinnedPage();
+}
+
+function updatePinButton(id){
+  const button =
+    document.getElementById(`pinBtn${id}`);
+  const card = document.querySelector(
+    `[data-auction-id="${id}"]`
+  );
+
+  if(!button || !card) return;
+
+  const pinned = card.dataset.pinned === "true";
+  button.textContent = pinned
+    ? "❌ เอาออก"
+    : "📌 ปักหมุด";
+  button.classList.toggle("active", pinned);
+}
+
+function renderPinnedPage(){
+  const pinnedGrid =
+    document.getElementById("pinnedGrid");
+  pinnedGrid.innerHTML = "";
+
+  const ids = Object.keys(pinnedItems);
+
+  if(ids.length === 0){
+    pinnedGrid.innerHTML = `
+      <div class="status pinned-empty">
+        คุณยังไม่มีรูปที่ปักหมุด
+      </div>
+    `;
+    return;
+  }
+
+  ids.forEach(id => {
+    const pinned = pinnedItems[id];
+    const sourceCard = document.querySelector(
+      `[data-auction-id="${id}"]`
+    );
+
+    const currentPrice = sourceCard
+      ? sourceCard.querySelector(`#bid${id}`)?.innerText || pinned.currentPrice
+      : pinned.currentPrice;
+
+    const topBidder = sourceCard
+      ? sourceCard.querySelector(`#topBidder${id}`)?.innerText || "ยังไม่มี"
+      : "ยังไม่มี";
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <img
+        src="${pinned.image}"
+        alt="${pinned.title}"
+        class="img-clickable"
+        onclick="viewImage(${id})"
+      >
+      <div class="card-content">
+        <h2 class="art-title">${pinned.title}</h2>
+        <p class="owner">👤 เจ้าของ: ${pinned.owner}</p>
+        <p class="description">${pinned.description}</p>
+        <div class="price">
+          ราคาปัจจุบัน: ${currentPrice} บาท
+        </div>
+        <p style="margin-top:10px;">
+          👑 ผู้ประมูลสูงสุด: ${topBidder}
+        </p>
+        <div class="card-actions">
+          <button
+            type="button"
+            class="view-btn"
+            onclick="viewImage(${id})"
+          >
+            🔎 ดูเต็ม
+          </button>
+          <button
+            type="button"
+            class="pin-btn active"
+            onclick="togglePin(${id})"
+          >
+            ❌ เอาออก
+          </button>
+        </div>
+      </div>
+    `;
+
+    pinnedGrid.append(card);
+  });
+}
+
+function viewImage(id){
+  const card = document.querySelector(
+    `[data-auction-id="${id}"]`
+  );
+
+  if(!card) return;
+
+  const modal = document.getElementById("imageModal");
+  const modalImage = modal.querySelector("img");
+  const title = card.dataset.title;
+  const owner = card.dataset.owner;
+  const currentPrice = card.querySelector(`#bid${id}`)?.innerText || card.dataset.currentPrice;
+  const topBidder = card.querySelector(`#topBidder${id}`)?.innerText || "ยังไม่มี";
+
+  modalImage.src = card.dataset.image;
+  modal.querySelector(".modal-header h3").innerText = title;
+  modal.querySelector(".modal-info").innerHTML = `
+    <p>👤 เจ้าของ: ${owner}</p>
+    <p>💰 ราคาปัจจุบัน: ${currentPrice} บาท</p>
+    <p>👑 ผู้ประมูลสูงสุด: ${topBidder}</p>
+    <p>📌 ${card.dataset.pinned === "true" ? "ปักหมุดแล้ว" : "ยังไม่ได้ปักหมุด"}</p>
+  `;
+
+  modal.classList.add("active");
+}
+
+function closeImageModal(event){
+  if(event.target.id === "imageModal" || event.target.classList.contains("modal-close")){
+    document.getElementById("imageModal").classList.remove("active");
+  }
+}
+
+function showPage(pageId){
+
+  // Prevent showing login page when already logged in
+  if(pageId === "loginPage" && currentUser){
+    pageId = "marketPage";
+  }
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page=>{
+
+      page.classList.remove("active");
+
+    });
+
+  document
+    .getElementById(pageId)
+    .classList.add("active");
+
+  if(pageId==="profilePage"){
+    loadProfile();
+  }
+
+  if(pageId==="pinnedPage"){
+    renderPinnedPage();
+  }
+
+  if(pageId==="historyPage"){
+    renderHistoryPage();
+  }
+}
+
+function loadProfile(){
+
+  const profile =
+    document.getElementById(
+      "profileContent"
+    );
+
+  if(!currentUser){
+
+    profile.innerHTML =
+      "ยังไม่ได้เข้าสู่ระบบ";
+
+    return;
+  }
+
+  profile.innerHTML = `
+    <p>👤 ${currentUser.fullname}</p>
+    <p>🆔 @${currentUser.username}</p>
+    <p>📧 ${currentUser.email}</p>
+    <p>📱 ${currentUser.phone}</p>
+    <p>🏠 ${currentUser.address}</p>
+    <p>🎫 ${currentUser.memberId}</p>
+    <p>📅 ${currentUser.joinDate}</p>
+  `;
+}
+
+</script>
+
+</body>
+</html>
